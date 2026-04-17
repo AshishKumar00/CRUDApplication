@@ -1,0 +1,39 @@
+﻿@model Product
+
+<h2>Edit Product</h2>
+
+<form asp-action="Edit" method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-2">
+        <label>Product Name</label>
+        <span asp-validation-for="ProductName" class="text-danger"></span>
+        <input asp-for="ProductName" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <label>Price</label>
+        <span asp-validation-for="Price" class="text-danger"></span>
+        <input asp-for="Price" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <label>Category</label>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+
+        <select asp-for="CategoryId"
+                class="form-control"
+                asp-items="ViewBag.CategoryList">
+        </select>
+
+    </div>
+
+    <button type="submit" class="btn btn-success">Update</button>
+    <a href="/Product/Index" class="btn btn-secondary">Back</a>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

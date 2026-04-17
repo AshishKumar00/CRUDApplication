@@ -157,7 +157,6 @@ function Edit(id) {
 }
 
 function UpdateEmployee() {
-    debugger
     var objData = {
         Id: $('#EmployeeId').val(),
         Name: $('#Name').val(),
@@ -186,6 +185,10 @@ function UpdateEmployee() {
     });
 }
 
+
+
+
+//Only Search option
 
 function searchEmployee() {
     var name = $('#searchTxt').val();
@@ -216,6 +219,10 @@ function searchEmployee() {
         }
     });
 }
+
+
+
+
 
 //Search option with Pagination functionality
 function loadData(page) {
@@ -250,6 +257,7 @@ function loadData(page) {
     });
 }
 
+//Click on close button 
 function closeModal() {
     $('#EmployeeModal').modal('hide');
 }
@@ -258,3 +266,5 @@ function closeModal() {
 //    var modal = bootstrap.Modal.getInstance(document.getElementById('EmployeeModal'));
 //    modal.hide();
 //}
+
+

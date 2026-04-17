@@ -9,6 +9,10 @@ namespace CRUDWithAjaxApplication.Data
         {
         }
        
-        public DbSet<Employee> Employees { get; set; }  
+        public DbSet<Employee> Employees { get; set; }
+        public DbSet<Category> Categoryies{ get; set; }
+        public DbSet<Product> Products { get; set; }
+
+
     }
 }

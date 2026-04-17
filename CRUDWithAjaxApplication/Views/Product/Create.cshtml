@@ -1,0 +1,58 @@
+﻿@model Product
+
+<h2>Create Product</h2>
+
+<form asp-action="Create" method="post">
+
+    <div>
+        <label>Product Name</label>
+        <span asp-validation-for="ProductName" id="ProductName" class="text-danger"></span>
+        <input asp-for="ProductName" class="form-control" />
+    </div>
+
+    <div>
+        <label>Price</label>
+        <span asp-validation-for="Price" class="text-danger"></span>
+        <input asp-for="Price" class="form-control" />
+    </div>
+
+    <div>
+        <label>Category</label>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+        <select asp-for="CategoryId" class="form-control" asp-items="ViewBag.CategoryList">
+            <option>-- Select Category --</option>
+        </select>
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-success">Save</button>
+    <a href="/Product/Index" class="btn btn-secondary">Back</a>
+
+</form>
+
+
+@* 
+<script>
+    $("#ProductName").blur(function () {
+        var name = $(this).val();
+
+        $.ajax({
+            url: '/Product/CheckDuplicate',
+            type: 'POST',
+            data: { productName: name },
+            success: function (res) {
+                if (res == true) {
+                    alert("Product already exists!");
+                }
+            }
+        });
+    });
+</script>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> *@
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
